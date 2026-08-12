@@ -61,10 +61,12 @@ export class StateSync extends OpenAPIRoute {
 		let clientVersion = '0.0.0';
 		let os = 'unknown';
 		let api_version:string, client:string = null;
-		if(uaTestResult[2] === undefined)
-			[ , api_version ] = uaTestResult;
-		else
-			[ , api_version, client, clientVersion, os ] = uaTestResult;
+		if(uaTestResult) {
+			if(uaTestResult[2] === undefined)
+				[ , api_version ] = uaTestResult;
+			else
+				[ , api_version, client, clientVersion, os ] = uaTestResult;
+		}
 
 		// Get validated data
 		const data = await this.getValidatedData<typeof this.schema>();
