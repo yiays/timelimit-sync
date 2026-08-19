@@ -19,16 +19,17 @@ export const BaseState = z.object({
 		.gte(-1).lt(86400).optional(),
 	usageDate: z.string()
 		.openapi({ example: "2024-01-15 +0:00" })
-		.regex(/^\d{4}\-\d{2}\-\d{2}( [+-]\d{1,2}:\d{2})?$/, { message: "Invalid date format, expected YYYY-MM-DD ∓hh:mm" }),
+		.regex(/^\d{4}-\d{2}-\d{2}( [+\-]\d{1,2}:\d{2})?$/, { message: "Invalid date format, expected YYYY-MM-DD ∓hh:mm" }),
 	usage: z.record(z.string().regex(/^\d{4}\-\d{2}\-\d{2}/, {message: "Invalid date format, expected YYYY-MM-DD"}),
 		z.object({
 			totalUsage: z.number().int().optional(),
 			entries: z.record(z.string(), z.object({
+				displayName: z.string().optional(),
 				names: z.array(z.string()),
 				usedTime: z.number().int()
 			})).optional()
 		}))
-		.openapi({example: {"2024-01-15": {totalTime: 200,'edge.exe': {names: ['YouTube', 'Google', 'Bunnies - Google Images'], usedTime: 150}}}})
+		.openapi({example: {"2024-01-15": {totalTime: 200,'edge.exe': {names: ['YouTube', 'Google', 'Bunnies - Google Images'], displayName: 'Google Chrome', usedTime: 150}}}})
 		.optional(),
 	bedtime: z.string()
 		.openapi({ example: "22:00:00" })
