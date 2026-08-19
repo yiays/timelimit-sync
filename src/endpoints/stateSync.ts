@@ -105,16 +105,14 @@ export class StateSync extends OpenAPIRoute {
 					// Update existing state
 					const state = {
 						...oldState,
-						...{
-							// Specify exactly which parameters can be changed by a client
-							dailyTimeLimit: newState.dailyTimeLimit,
-							todayTimeLimit: newState.todayTimeLimit,
-							usedTime: newState.usedTime,
-							usageDate: newState.usageDate,
-							usage: newState.usage,
-							bedtime: newState.bedtime,
-							waketime: newState.waketime
-						},
+						// Specify exactly which parameters can be changed by a client
+						dailyTimeLimit: newState.dailyTimeLimit ?? oldState.dailyTimeLimit,
+						todayTimeLimit: newState.todayTimeLimit ?? oldState.todayTimeLimit,
+						usedTime: newState.usedTime ?? oldState.usedTime,
+						usageDate: newState.usageDate ?? oldState.usageDate,
+						usage: newState.usage ?? oldState.usage,
+						bedtime: newState.bedtime ?? oldState.bedtime,
+						waketime: newState.waketime ?? oldState.waketime,
 						syncAuthor: authKey
 					}
 					if(client == 'AutoLogout') {
