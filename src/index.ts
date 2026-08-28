@@ -1,7 +1,8 @@
 import { fromHono } from "chanfana";
-import { z, } from "zod";
+import { z } from "zod";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { logger } from "hono/logger";
 import { StateSync } from "./endpoints/stateSync";
 import { StateFetch } from "./endpoints/stateFetch";
 import { ClientAuthorize } from "./endpoints/clientAuthorize";
@@ -28,6 +29,9 @@ app.use("*", async (c, next) => {
   await next();
   c.header("X-API-Version", API_VERSION);
 });
+
+// Log requests and responses for simple insights on performance
+app.use(logger());
 
 // Declare CORS
 app.use("*", cors({
