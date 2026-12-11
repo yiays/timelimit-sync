@@ -9,12 +9,12 @@
     "@hono/node-server": "2.x",
     "bcryptjs": "3.x",
     "chanfana": "3.x",
-    "hono": "4.x",
+    "hono": "5.x",
     "zod": "4.x"
   },
   "devDependencies": {
-    "@types/node": "26.1.1",
-    "tsx": "^4.21.0"
+    "@types/node": "26.6.12",
+    "tsx": "^4.23.15"
   },
   "allowScripts": {
     "esbuild@0.28.1": true
